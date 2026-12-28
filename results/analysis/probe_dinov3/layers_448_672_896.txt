@@ -1,0 +1,12 @@
+Training-free per-layer probe, frozen DINOv3 ViT-B/16 (patch 16), Real-IAD, 30 categories.
+Image score: mean of the top 1% of the native token-grid map. Left block: I-AUROC; right block: P-AP (%). *: best resolution.
+
+Layer     448     672     896  |     448     672     896
+L2  79.89*  79.21   75.85   |  34.82*  33.33   27.49    best I-AUROC @ 448, P-AP @ 448
+L3  85.85*  85.32   83.38   |  47.02   47.11*  42.86    best I-AUROC @ 448, P-AP @ 672
+L4  87.42   87.56*  87.11   |  48.92   51.55*  50.10    best I-AUROC @ 672, P-AP @ 672
+L5  87.32   88.00*  87.95   |  48.05   52.42*  52.22    best I-AUROC @ 672, P-AP @ 672
+L6  87.18   87.62   87.66*  |  48.53   53.71   54.70*    best I-AUROC @ 896, P-AP @ 896
+L7  89.29   89.46*  89.21   |  51.93   57.83   59.48*    best I-AUROC @ 672, P-AP @ 896
+L8  89.00*  88.99   88.78   |  52.72   58.27   59.95*    best I-AUROC @ 448, P-AP @ 896
+L9  87.77   87.87*  87.36   |  48.85   54.74   56.52*    best I-AUROC @ 672, P-AP @ 896

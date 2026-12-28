@@ -1,0 +1,10 @@
+torch 2.12.1+cu130  GPU NVIDIA GeForce RTX 5090  iters 200 warmup 30  batch 1  fp32
+[check] early exit, uniform 896: max |map difference| = 0.000e+00
+uniform 896                          median   38.18 ms  p90   39.71 ms  GMACs   666.4  peak     914 MiB  params  154.2 M  trained  63.8 M
+uniform 896 EE                       median   34.19 ms  p90   35.75 ms  GMACs   591.6  peak     914 MiB  params  154.2 M  trained  63.8 M
+[check] early exit, LBR (2-6 at 448, 7-9 at 896): max |map difference| = 0.000e+00
+LBR (2-6 at 448, 7-9 at 896)         median   47.34 ms  p90   47.61 ms  GMACs   745.4  peak     914 MiB  params  154.2 M  trained  63.8 M
+LBR (2-6 at 448, 7-9 at 896) EE      median   40.66 ms  p90   42.30 ms  GMACs   637.9  peak     914 MiB  params  154.2 M  trained  63.8 M
+[check] early exit, both views at every layer: max |map difference| = 0.000e+00
+both views at every layer            median   50.25 ms  p90   52.11 ms  GMACs   760.1  peak     914 MiB  params  154.2 M  trained  63.8 M
+both views at every layer EE         median   45.00 ms  p90   46.79 ms  GMACs   672.3  peak     913 MiB  params  154.2 M  trained  63.8 M

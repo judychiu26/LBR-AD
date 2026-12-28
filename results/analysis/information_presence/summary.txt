@@ -1,0 +1,22 @@
+Information-presence test, Real-IAD defects of at most four 448-grid tokens (n = 1,882).
+T: DINOv3 tokens (layers 2-9, CLC); E: DINOv3 patch embedding at stride 8; R: 8 x 8 RGB patches.
+Separation = maximum score inside the defect / 95th percentile of the per-image maxima of normal test images.
+
+
+[all <= 4 tokens] n=1882
+  separation > 1 (above the 95th percentile of normal images): T 60.3%  E 12.5%  R 4.1%
+  median separation: T 1.084  E 0.555  R 0.342
+  local descriptor better than DINOv3 token: E>T 9.2%  R>T 3.6%  (E or R)>T 11.4%
+  T <= 1 but local descriptor > 1: E 1.6%  R 0.4%
+
+[<= 1 token] n=637
+  separation > 1 (above the 95th percentile of normal images): T 49.5%  E 12.1%  R 2.8%
+  median separation: T 0.996  E 0.461  R 0.266
+  local descriptor better than DINOv3 token: E>T 10.5%  R>T 3.8%  (E or R)>T 12.4%
+  T <= 1 but local descriptor > 1: E 1.7%  R 0.5%
+
+[1-4 tokens] n=1245
+  separation > 1 (above the 95th percentile of normal images): T 65.9%  E 12.8%  R 4.8%
+  median separation: T 1.115  E 0.598  R 0.386
+  local descriptor better than DINOv3 token: E>T 8.5%  R>T 3.5%  (E or R)>T 10.9%
+  T <= 1 but local descriptor > 1: E 1.5%  R 0.4%

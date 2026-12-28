@@ -1,0 +1,31 @@
+This repository contains code from the following projects.
+
+dinov3/
+    DINOv3 model code, Copyright (c) Meta Platforms, Inc. and affiliates, distributed
+    under the DINOv3 License Agreement (https://github.com/facebookresearch/dinov3).
+    The copy follows the one distributed with Dinomaly and adds the option to return
+    features of selected blocks; files not needed here were removed.
+
+lbr/blocks.py
+    Adapted from DINO (https://github.com/facebookresearch/dino) and timm
+    (https://github.com/huggingface/pytorch-image-models) as distributed with
+    Dinomaly (https://github.com/guojiajeremy/Dinomaly), Apache License 2.0.
+
+lbr/optim/stable_adamw.py
+    StableAdamW, forked from torch/optim/adamw.py (PyTorch, BSD-style license),
+    as distributed with Dinomaly.
+
+lbr/evaluation.py, lbr/losses.py, lbr/schedule.py
+    The evaluation protocol (anomaly map, top-k image score, AUPRO), the hard-mined
+    cosine loss and the warm-up cosine schedule follow Dinomaly.
+
+baselines/dinomaly_dinov3/train.py
+    Dinomaly's ViTill model and training recipe (Apache License 2.0) with a DINOv3
+    encoder.
+
+baselines/hiad/
+    Helper scripts for HiAD (https://github.com/cnulab/HiAD). HiAD itself is not
+    included; make_trainonly.py edits a local copy of HiAD's runs/run_dinomaly.py.
+
+The pretrained DINOv3 and DINOv2 weights are not included and are subject to their
+own licenses.

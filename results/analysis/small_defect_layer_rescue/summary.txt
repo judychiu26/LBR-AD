@@ -1,0 +1,29 @@
+===== PRISM-B2: per-defect resolution rescue, 1837 small defects (<= 4 tokens at 448) =====
+
+[all <=4 tokens] n=1837
+  separation > 1:   S448 51.4%  S896 27.9%  D448 57.2%  D896 53.6%
+  median separation: S448 1.010  S896 0.869  D448 1.064  D896 1.024
+  deep rescue    P(D896>1 | D448<=1) = 18.6%  (n=786)   deep loss    P(D896<=1 | D448>1) = 20.2%
+  shallow rescue P(S896>1 | S448<=1) = 6.8%  (n=892)   shallow loss P(S896<=1 | S448>1) = 52.2%
+
+[<=1 token] n=800
+  separation > 1:   S448 43.2%  S896 30.8%  D448 44.1%  D896 50.9%
+  median separation: S448 0.948  S896 0.867  D448 0.956  D896 1.006
+  deep rescue    P(D896>1 | D448<=1) = 23.3%  (n=447)   deep loss    P(D896<=1 | D448>1) = 14.2%
+  shallow rescue P(S896>1 | S448<=1) = 11.2%  (n=454)   shallow loss P(S896<=1 | S448>1) = 43.6%
+
+[1-4 tokens] n=1037
+  separation > 1:   S448 57.8%  S896 25.7%  D448 67.3%  D896 55.7%
+  median separation: S448 1.057  S896 0.870  D448 1.140  D896 1.044
+  deep rescue    P(D896>1 | D448<=1) = 12.4%  (n=339)   deep loss    P(D896<=1 | D448>1) = 23.2%
+  shallow rescue P(S896>1 | S448<=1) = 2.3%  (n=438)   shallow loss P(S896<=1 | S448>1) = 57.1%
+
+[per-layer rescue curve, all <=4 tokens]  r_l = P(l@896 > 1 | l@448 <= 1);  loss_l = P(l@896 <= 1 | l@448 > 1)
+  layer 2: rescue 3.9% (n=1213)  loss 52.7%  median 448 0.855 -> 896 0.748
+  layer 3: rescue 5.2% (n=1014)  loss 57.5%  median 448 0.963 -> 896 0.828
+  layer 4: rescue 5.6% (n=966)  loss 56.5%  median 448 0.981 -> 896 0.863
+  layer 5: rescue 7.2% (n=1005)  loss 48.8%  median 448 0.974 -> 896 0.884
+  layer 6: rescue 11.2% (n=941)  loss 39.5%  median 448 0.995 -> 896 0.936
+  layer 7: rescue 16.0% (n=805)  loss 21.0%  median 448 1.057 -> 896 1.009
+  layer 8: rescue 20.8% (n=750)  loss 15.2%  median 448 1.088 -> 896 1.063
+  layer 9: rescue 14.4% (n=829)  loss 19.8%  median 448 1.063 -> 896 1.002

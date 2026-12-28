@@ -1,0 +1,69 @@
+Training-free assignment search, frozen DINOv3 ViT-B/16, Real-IAD (30 categories).
+Fused scoring: the nearest-neighbor maps of layers 2-9 are resized to 128 x 128 and averaged; image score = mean of
+the top 1% of pixels (tools/probe_report.py, fused --search). P-AP equals that of the native per-layer probe; I-AUROC
+differs because the image score differs. Diagnostic only: searched on the test set, not used to choose settings.
+
+== Check (recomputed values must equal those of the earlier fused runs; 30-category means; I-AUROC / P-AP)
+all 448                 recomputed  89.51 /  55.97   earlier  89.51 /  55.97   OK
+all 672                 recomputed  89.60 /  60.76   earlier  89.60 /  60.76   OK
+all 896                 recomputed  89.12 /  61.37   earlier  89.12 /  61.37   OK
+layers 2-5 at 448, 6-9 at 896 (4:4)          recomputed  89.32 /  62.61   earlier  89.32 /  62.61   OK
+best resolution of each layer                   recomputed  89.35 /  63.05   earlier  89.35 /  63.05   OK
+
+== All 6,561 assignments (each of layers 2-9 at 448, 672 or 896)
+4:4 split: I-AUROC 89.32  P-AP 62.61
+  P-AP rank 3689/6561 (top 56.2%); best P-AP 63.48; gap 0.87
+  I-AUROC rank 6453/6561; I-AUROC range over all assignments 89.12-89.80
+  relative compute (proxy): 4:4 split 36064, all 896 31360, all 448 7840
+
+== Top 15 by P-AP (P-AP, I-AUROC, compute proxy, assignment)
+ 63.48  I  89.49  cost  52724  L2@448 L3@896 L4@896 L5@672 L6@448 L7@896 L8@672 L9@896
+ 63.48  I  89.45  cost  50960  L2@448 L3@896 L4@896 L5@672 L6@448 L7@672 L8@896 L9@896
+ 63.48  I  89.48  cost  51940  L2@448 L3@896 L4@896 L5@448 L6@672 L7@896 L8@672 L9@896
+ 63.47  I  89.47  cost  50176  L2@448 L3@896 L4@896 L5@448 L6@672 L7@672 L8@896 L9@896
+ 63.47  I  89.40  cost  52724  L2@896 L3@896 L4@448 L5@672 L6@448 L7@896 L8@672 L9@896
+ 63.46  I  89.36  cost  50960  L2@896 L3@896 L4@448 L5@672 L6@448 L7@672 L8@896 L9@896
+ 63.45  I  89.38  cost  51940  L2@896 L3@896 L4@448 L5@448 L6@672 L7@896 L8@672 L9@896
+ 63.45  I  89.48  cost  52724  L2@448 L3@896 L4@672 L5@896 L6@448 L7@896 L8@672 L9@896
+ 63.45  I  89.43  cost  52724  L2@672 L3@896 L4@448 L5@896 L6@448 L7@896 L8@672 L9@896
+ 63.45  I  89.43  cost  50960  L2@672 L3@896 L4@448 L5@896 L6@448 L7@672 L8@896 L9@896
+ 63.45  I  89.47  cost  50960  L2@448 L3@896 L4@672 L5@896 L6@448 L7@672 L8@896 L9@896
+ 63.45  I  89.42  cost  52724  L2@896 L3@448 L4@896 L5@672 L6@448 L7@896 L8@672 L9@896
+ 63.45  I  89.41  cost  52724  L2@896 L3@672 L4@448 L5@896 L6@448 L7@896 L8@672 L9@896
+ 63.44  I  89.39  cost  50960  L2@896 L3@672 L4@448 L5@896 L6@448 L7@672 L8@896 L9@896
+ 63.44  I  89.41  cost  50960  L2@896 L3@448 L4@896 L5@672 L6@448 L7@672 L8@896 L9@896
+
+== Top 10 by P-AP among assignments with compute proxy <= that of the 4:4 split
+ 62.99  I  89.29  cost  36064  L2@448 L3@896 L4@448 L5@448 L6@896 L7@896 L8@896 L9@896
+ 62.93  I  89.25  cost  36064  L2@896 L3@448 L4@448 L5@448 L6@896 L7@896 L8@896 L9@896
+ 62.89  I  89.20  cost  36064  L2@896 L3@896 L4@448 L5@448 L6@896 L7@896 L8@896 L9@896
+ 62.87  I  89.45  cost  36064  L2@896 L3@896 L4@448 L5@896 L6@448 L7@896 L8@896 L9@448
+ 62.87  I  89.49  cost  36064  L2@448 L3@896 L4@896 L5@448 L6@896 L7@896 L8@896 L9@448
+ 62.86  I  89.31  cost  36064  L2@448 L3@448 L4@896 L5@448 L6@896 L7@896 L8@896 L9@896
+ 62.86  I  89.42  cost  36064  L2@896 L3@896 L4@448 L5@448 L6@896 L7@896 L8@896 L9@448
+ 62.86  I  89.52  cost  36064  L2@448 L3@896 L4@896 L5@896 L6@448 L7@896 L8@896 L9@448
+ 62.84  I  89.48  cost  36064  L2@896 L3@448 L4@896 L5@896 L6@448 L7@896 L8@896 L9@448
+ 62.84  I  89.44  cost  36064  L2@896 L3@448 L4@896 L5@448 L6@896 L7@896 L8@896 L9@448
+
+== Depth-ordered two-resolution splits (shallow group / deep group)
+L2-2@448 L3-9@896:  I  89.23  P-AP  62.12  rank 4928
+L2-2@448 L3-9@672:  I  89.62  P-AP  61.10  rank 6102
+L2-2@672 L3-9@896:  I  89.22  P-AP  61.88  rank 5374
+L2-3@448 L4-9@896:  I  89.28  P-AP  62.51  rank 4010
+L2-3@448 L4-9@672:  I  89.61  P-AP  61.18  rank 6056
+L2-3@672 L4-9@896:  I  89.29  P-AP  62.26  rank 4665
+L2-4@448 L5-9@896:  I  89.30  P-AP  62.69  rank 3396
+L2-4@448 L5-9@672:  I  89.61  P-AP  61.15  rank 6074
+L2-4@672 L5-9@896:  I  89.32  P-AP  62.58  rank 3784
+L2-5@448 L6-9@896:  I  89.32  P-AP  62.61  rank 3689
+L2-5@448 L6-9@672:  I  89.63  P-AP  60.96  rank 6171
+L2-5@672 L6-9@896:  I  89.38  P-AP  62.81  rank 2893
+L2-6@448 L7-9@896:  I  89.34  P-AP  62.21  rank 4752
+L2-6@448 L7-9@672:  I  89.65  P-AP  60.55  rank 6329
+L2-6@672 L7-9@896:  I  89.40  P-AP  62.88  rank 2577
+L2-7@448 L8-9@896:  I  89.44  P-AP  61.15  rank 6076
+L2-7@448 L8-9@672:  I  89.66  P-AP  59.69  rank 6479
+L2-7@672 L8-9@896:  I  89.46  P-AP  62.63  rank 3608
+L2-8@448 L9-9@896:  I  89.49  P-AP  59.17  rank 6518
+L2-8@448 L9-9@672:  I  89.64  P-AP  58.22  rank 6549
+L2-8@672 L9-9@896:  I  89.52  P-AP  61.98  rank 5211

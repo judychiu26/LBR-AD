@@ -1,0 +1,13 @@
+Qualitative figure (tools/qualitative_figure.py), Real-IAD, run 1 of uniform 448 (s0/t0/d0), uniform 896 (s1/t1/d1) and LBR (s2/t2/d2).
+Per category: 100 normal test images set the map statistics and the threshold (95th percentile of their image scores);
+up to 100 defective images and 50 held-out normal images from normal-object folders are scored.
+2,987 defective images scored; 1,500 held-out normal images.
+Candidate pools: A (<= 4 tokens, LBR-only detection) 44; B (5-16 tokens, all detect, LBR AP > 448 AP) 395;
+C (> 16 tokens, same rule) 56; D (448 detects, LBR misses) 121; E (held-out normal, LBR false alarm) 47.
+False-alarm rate on held-out normals, 448 / 896 / LBR: 3.0 / 3.9 / 3.1 %.
+Selected rows (category, index in records):
+  small defect      rolled_strip_base 103  realiad_1024/rolled_strip_base/NG/AK/S0007/rolled_strip_base_0007_NG_AK_C4_20231013160322.jpg
+  medium defect     woodstick 112          realiad_1024/woodstick/NG/QS/S0006/woodstick_0006_NG_QS_C3_20230926110047.jpg
+  large defect      wooden_beads 98        realiad_1024/wooden_beads/NG/QS/S0005/wooden_beads_0005_NG_QS_C4_20231013161721.jpg
+  448-only          wooden_beads 169       realiad_1024/wooden_beads/NG/ZW/S0008/wooden_beads_0008_NG_ZW_C5_20231013164542.jpg
+  normal false alarm switch 2566           realiad_1024/switch/OK/S0151/switch_0151_OK_C2_20231021135432.jpg

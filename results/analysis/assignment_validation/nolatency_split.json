@@ -1,0 +1,40 @@
+{
+ "V": [
+  "audiojack",
+  "bottle_cap",
+  "mint",
+  "mounts",
+  "plastic_plug",
+  "porcelain_doll",
+  "sim_card_set",
+  "tape",
+  "terminalblock",
+  "toothbrush",
+  "transistor1",
+  "u_block",
+  "vcpill",
+  "woodstick",
+  "zipper"
+ ],
+ "T": [
+  "button_battery",
+  "end_cap",
+  "eraser",
+  "fire_hood",
+  "pcb",
+  "phone_battery",
+  "plastic_nut",
+  "regulator",
+  "rolled_strip_base",
+  "switch",
+  "toy",
+  "toy_brick",
+  "usb",
+  "usb_adaptor",
+  "wooden_beads"
+ ],
+ "V_sha256": "2be749f9e7b1eb8a1eaa8651ed00e3d93a9fbea446c0c63e67c54ed9fe93d3bf",
+ "seed": 20261222,
+ "budget_ms": null,
+ "latency": null
+}

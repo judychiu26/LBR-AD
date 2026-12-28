@@ -1,0 +1,36 @@
+Training-free probe and assignment search with frozen DINOv2 ViT-B/14 with four registers, Real-IAD (30 categories).
+Fused scoring as in ../probe_dinov3/assignment_search.txt; the per-layer table of layers.txt uses native scoring, so its
+I-AUROC values differ while P-AP is the same. Diagnostic only: analyzed on the test set.
+
+== Frozen DINOv2 ViT-B/14 with four registers (patch 14), 30 categories, nearest-neighbor probe without training, fused scoring
+
+== Each layer alone (fused scoring): I-AUROC | P-AP per resolution; * = best of the layer
+Layer     224     336     448     672     896  |     224     336     448     672     896
+L2  76.42   78.34   78.65*  77.79   74.61   |  26.19   32.96   34.84*  30.76   26.63    best P-AP @ 448
+L3  81.15   83.52   83.89*  83.79   81.84   |  32.36   41.41   44.50*  41.34   37.74    best P-AP @ 448
+L4  84.81   87.34   87.87   88.03*  86.92   |  37.31   46.26   50.02*  48.53   46.09    best P-AP @ 448
+L5  85.72   88.12   88.77   89.10*  89.06   |  36.70   46.21   50.52   52.44   53.19*    best P-AP @ 896
+L6  85.70   87.86   88.42   89.09   89.18*  |  35.12   44.40   48.69   51.47   54.13*    best P-AP @ 896
+L7  86.30   88.20   88.97   89.06*  88.91   |  36.09   45.48   50.65   55.25   57.35*    best P-AP @ 896
+L8  86.56   88.10   88.63   88.89*  88.54   |  34.46   43.66   49.39   54.65   57.26*    best P-AP @ 896
+L9  86.89   88.47   88.95   89.23*  88.97   |  35.09   43.33   48.41   53.63   56.21*    best P-AP @ 896
+
+== Combinations (average of the eight layer maps)
+all 224                   I-AUROC  88.74  P-AP  43.05
+all 336                   I-AUROC  90.21  P-AP  53.11
+all 448                   I-AUROC  90.45  P-AP  57.91
+all 672                   I-AUROC  90.45  P-AP  61.40
+all 896                   I-AUROC  89.85  P-AP  62.61
+layers 2-5 at 448, 6-9 at 896 (4:4)            I-AUROC  90.27  P-AP  62.63
+layers 2-5 at 896, 6-9 at 448 (reversed)           I-AUROC  90.21  P-AP  62.06
+
+== 6,561 assignments: 4:4 split P-AP 62.63, rank 4797, best 63.92
+== Marginal P-AP gain of each layer (averaged over all assignments of the other layers); share of the 100 best assignments that read the layer at 448
+L2: 672−448 +0.23  896−448 +0.44   top-100 at 448   3%
+L3: 672−448 +0.21  896−448 +0.50   top-100 at 448   2%
+L4: 672−448 +0.09  896−448 +0.29   top-100 at 448  59%
+L5: 672−448 +0.13  896−448 +0.34   top-100 at 448  33%
+L6: 672−448 +0.07  896−448 +0.31   top-100 at 448  56%
+L7: 672−448 +0.22  896−448 +0.43   top-100 at 448  20%
+L8: 672−448 +0.32  896−448 +0.62   top-100 at 448   1%
+L9: 672−448 +0.39  896−448 +0.72   top-100 at 448   0%

@@ -1,0 +1,5 @@
+model,peak_MiB_one_model_loaded
+448 (all layers),745.00
+672 (all layers),887.62
+uniform 896,1088.76
+448/896 (layers 7-9 at 896),1088.77
