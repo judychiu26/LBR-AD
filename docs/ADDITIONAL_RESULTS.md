@@ -16,7 +16,7 @@ and uniform 896 read all layers at one resolution; LBR reads layers 2-6 at 448 a
 | [Training-free probe with DINOv2](#training-free-probe-with-dinov2-sec-iv-c2) | Sec. IV-C2 |
 | [Small-defect loss and rescue from 448 to 896](#small-defect-loss-and-rescue-from-448-to-896-sec-iv-c3) | Sec. IV-C3 |
 | [Decoder controls](#decoder-controls-sec-iv-e4) | Sec. IV-E4 |
-| [Real-IAD controls, two runs each](#real-iad-controls-two-runs-each-sec-iv-c4-and-iv-e5-i-auroc--p-ap) | Sec. IV-C4 and IV-E5 |
+| [Real-IAD controls, two or three runs each](#real-iad-controls-two-or-three-runs-each-sec-iv-c4-and-iv-e5-i-auroc--p-ap) | Sec. IV-C4 and IV-E5 |
 | [Information-presence test](#information-presence-test-sec-iv-c5) | Sec. IV-C5 |
 | [Real-IAD: object-level paired intervals](#real-iad-object-level-paired-intervals-sec-iv-d) | Sec. IV-D |
 | [Further benchmark controls and nested ADNet subsets](#further-benchmark-controls-and-nested-adnet-subsets-sec-iv-d-two-runs-unless-noted) | Sec. IV-D |
@@ -158,20 +158,20 @@ in the [decoder controls table](RESULTS.md#decoder-controls-on-real-iad-one-run)
 in the [attention-mechanism controls table](RESULTS.md#attention-mechanism-controls-for-lbr-on-real-iad-mean-over-three-runs-unless-noted).
 Files: [`results/realiad/decoder/`](../results/realiad/decoder/), [`results/realiad/mechanism/`](../results/realiad/mechanism/).
 
-## Real-IAD controls, two runs each (Sec. IV-C4 and IV-E5; I-AUROC / P-AP)
+## Real-IAD controls, two or three runs each (Sec. IV-C4 and IV-E5; I-AUROC / P-AP)
 
-| Model | Run 1 | Run 2 |
-|:---:|:---:|:---:|
-| LBR (layers 2-6 at 448, 7-9 at 896) | 91.46 / 59.44 | 91.39 / 59.43 |
-| Both views (mean) in every layer | 92.02 / 59.72 | 92.14 / 59.80 |
-| Reversed (layers 2-6 at 896, 7-9 at 448) | 91.14 / 57.24 | 91.09 / 57.55 |
-| 896 only in layers 2-4 | 91.10 / 55.29 | 90.92 / 55.48 |
-| DLA self branch replaced by v_i | 91.44 / 59.72 | 91.51 / 59.60 |
-| DLA without subtraction (fixed scale) | 91.25 / 59.45 | 91.05 / 58.75 |
-| All layers at 448, taken from the 896 crop; decoder grid 28 x 28 | 91.37 / 48.07 | 91.37 / 48.33 |
-| All layers at 448, taken from the 896 crop; decoder grid 56 x 56 | 91.31 / 53.36 | 91.19 / 52.95 |
+| Model | Run 1 | Run 2 | Run 3 |
+|:---:|:---:|:---:|:---:|
+| LBR (layers 2-6 at 448, 7-9 at 896) | 91.46 / 59.44 | 91.39 / 59.43 | 91.48 / 59.76 |
+| Both views (mean) in every layer | 92.02 / 59.72 | 92.14 / 59.80 | 91.89 / 59.31 |
+| Reversed (layers 2-6 at 896, 7-9 at 448) | 91.14 / 57.24 | 91.09 / 57.55 | - |
+| 896 only in layers 2-4 | 91.10 / 55.29 | 90.92 / 55.48 | - |
+| DLA self branch replaced by v_i | 91.44 / 59.72 | 91.51 / 59.60 | - |
+| DLA without subtraction (fixed scale) | 91.25 / 59.45 | 91.05 / 58.75 | - |
+| All layers at 448, taken from the 896 crop; decoder grid 28 x 28 | 91.37 / 48.07 | 91.37 / 48.33 | - |
+| All layers at 448, taken from the 896 crop; decoder grid 56 x 56 | 91.31 / 53.36 | 91.19 / 52.95 | - |
 
-Files: [`results/realiad/main/lbr_run{1,2}.csv`](../results/realiad/main/), [`results/realiad/controls/`](../results/realiad/controls/).
+Files: [`results/realiad/main/lbr_run{1,2,3}.csv`](../results/realiad/main/), [`results/realiad/controls/`](../results/realiad/controls/).
 
 ## Information-presence test (Sec. IV-C5)
 
